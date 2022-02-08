@@ -14,8 +14,11 @@ Typically when docker server gets installed in a VM, it listens to a socket at /
 `[root@myvm-centos ~]# systemctl list-units | grep docker`
 
 `sys-devices-virtual-net-docker0.device                                                      loaded active plugged   /sys/devices/virtual/net/docker0`
+
 `sys-subsystem-net-devices-docker0.device                                                    loaded active plugged   /sys/subsystem/net/devices/docker0`
-`docker.service                                                                              loaded active running   Docker Application Container Engine`
+
+`docker.service                                                                              loaded active running   Docker Application Container Engine
+`
 `docker.socket                                                                               loaded active running   Docker Socket for the API`
 
 
@@ -41,6 +44,11 @@ This means docker service is an Inter-process type and is not exposed as service
 To avoid this, this page explains the steps that can be followed to access docker services at our convenience, either from local pc or from any other VMs.
 
 1. Expose docker as service to external
+2. Protect the service with
+      1. Linux Firewall (IPTABLES/UFW/FIREWALLD)
+      2. SSH certificates
+3. 
+
  
 
 
