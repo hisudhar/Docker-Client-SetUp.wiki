@@ -12,6 +12,7 @@ The user can be
 Typically when docker server gets installed in a VM, it listens to a socket at /var/run/docker.sock by default. 
 
 `[root@myvm-centos ~]# systemctl list-units | grep docker`
+
 `sys-devices-virtual-net-docker0.device                                                      loaded active plugged   /sys/devices/virtual/net/docker0`
 `sys-subsystem-net-devices-docker0.device                                                    loaded active plugged   /sys/subsystem/net/devices/docker0`
 `docker.service                                                                              loaded active running   Docker Application Container Engine`
@@ -20,6 +21,7 @@ Typically when docker server gets installed in a VM, it listens to a socket at /
 
 
 `[root@myvm-centos ~]# systemctl cat docker.socket`
+
 `# /usr/lib/systemd/system/docker.socket`
 `[Unit]`
 `Description=Docker Socket for the API`
