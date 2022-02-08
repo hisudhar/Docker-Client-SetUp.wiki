@@ -51,23 +51,23 @@ To avoid this, this page explains the steps that can be followed to access docke
 
 ###  1.  Expose docker as service to external
 
-`_[root@myvm-centos ~]# cat /etc/docker/daemon.json_`
+[root@myvm-centos ~]# cat /etc/docker/daemon.json
 
-`_{_`
+{
 
-`_"hosts": ["tcp://0.0.0.0:2376","unix:///var/run/docker.sock"],_`
+"hosts": ["tcp://0.0.0.0:2376","unix:///var/run/docker.sock"],
 
-`_"tlscert": "/var/docker/cert/server/server-cert.pem",_`
+"tlscert": "/var/docker/cert/server/server-cert.pem",
 
-`_"tlskey": "/var/docker/cert/server/server-key.pem",_`
+"tlskey": "/var/docker/cert/server/server-key.pem", 
 
-`_"tlsverify": true,_`
+"tlsverify": true, 
 
-`_"tlscacert": "/var/docker/cert/ca/ca-cert.pem",_`
+"tlscacert": "/var/docker/cert/ca/ca-cert.pem",
 
-`_"debug": true_`
+"debug": true
 
-`_}_`
+}
 
  
 The above file needs to be created at the mentioned path. For fresh installations, the file may not be available and needs to be created. 
@@ -99,8 +99,7 @@ hosts section provides the IP/Port details for external access as well as localh
       -extfile extfile.cnf
 
 
- 6. ### Creating the Client's Certificate and Keys
-    
+ 6. ### Creating the Client's Certificate and Keys    
     Generate the private key and certificate request:
    $ openssl req -newkey rsa:2048 -nodes -days 365 \
      -keyout client-key.pem \
