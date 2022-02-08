@@ -26,6 +26,7 @@ Typically when docker server gets installed in a VM, it listens to a socket at /
 `[root@myvm-centos ~]# systemctl cat docker.socket`
 
 `# /usr/lib/systemd/system/docker.socket`
+
 `[Unit]`
 `Description=Docker Socket for the API`
 
@@ -51,14 +52,23 @@ To avoid this, this page explains the steps that can be followed to access docke
 ###  1.  Expose docker as service to external
 
 `_[root@myvm-centos ~]# cat /etc/docker/daemon.json_`
+
 `_{_`
+
 `_"hosts": ["tcp://0.0.0.0:2376","unix:///var/run/docker.sock"],_`
+
 `_"tlscert": "/var/docker/cert/server/server-cert.pem",_`
+
 `_"tlskey": "/var/docker/cert/server/server-key.pem",_`
+
 `_"tlsverify": true,_`
+
 `_"tlscacert": "/var/docker/cert/ca/ca-cert.pem",_`
+
 `_"debug": true_`
+
 `_}_`
+
  
 The above file needs to be created at the mentioned path. For fresh installations, the file may not be available and needs to be created. 
 hosts section provides the IP/Port details for external access as well as localhost access.
