@@ -1,4 +1,4 @@
-### ## # # Welcome to the Docker-Client-SetUp wiki!
+### ## # # Welcome to Docker-Client-SetUp wiki!
 
 This simple wiki page helps an user to set up client for a docker server that runs in a different VM.
 
