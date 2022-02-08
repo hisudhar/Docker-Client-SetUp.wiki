@@ -36,3 +36,11 @@ Typically when docker server gets installed in a VM, it listens to a socket at /
 `WantedBy=sockets.target`
 
 
+This means docker service is an Inter-process type and is not exposed as service outside the server VM. This mandates the user to have docker-cli only in the same VM as that of the docker server. This can create hindrances such as providing access to all developers/SREs to manage docker containers.
+
+To avoid this, this page explains the steps that can be followed to access docker services at our convenience, either from local pc or from any other VMs.
+
+1. Expose docker as service to external
+ 
+
+
