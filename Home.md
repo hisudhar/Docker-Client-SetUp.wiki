@@ -105,7 +105,7 @@ hosts section provides the IP/Port details for external access as well as localh
      -keyout client-key.pem \
      -out client-req.pem
    
-  7. echo subjectAltName = IP:34.125.243.111 > extfile.cnf
+  7. echo subjectAltName = IP:<<Public IP of client>> > extfile.cnf (DNS if available)
  
   8. ### Generate the X509 certificate for the client:
     openssl x509 -req -days 365 -set_serial 01 \
