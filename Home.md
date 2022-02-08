@@ -17,8 +17,8 @@ Typically when docker server gets installed in a VM, it listens to a socket at /
 
 `sys-subsystem-net-devices-docker0.device                                                    loaded active plugged   /sys/subsystem/net/devices/docker0`
 
-`docker.service                                                                              loaded active running   Docker Application Container Engine
-`
+`docker.service                                                                              loaded active running   Docker Application Container Engine`
+
 `docker.socket                                                                               loaded active running   Docker Socket for the API`
 
 
