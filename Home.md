@@ -101,14 +101,14 @@ hosts section provides the IP/Port details for external access as well as localh
 
  6. ### Creating the Client's Certificate and Keys    
     Generate the private key and certificate request:
-   $ openssl req -newkey rsa:2048 -nodes -days 365 \
+   openssl req -newkey rsa:2048 -nodes -days 365 \
      -keyout client-key.pem \
      -out client-req.pem
    
   7. echo subjectAltName = IP:34.125.243.111 > extfile.cnf
  
   8. ### Generate the X509 certificate for the client:
-    $ openssl x509 -req -days 365 -set_serial 01 \
+    openssl x509 -req -days 365 -set_serial 01 \
    -in client-req.pem \
    -out client-cert.pem \
    -CA ./../ca/ca-cert.pem \
@@ -138,15 +138,22 @@ hosts section provides the IP/Port details for external access as well as localh
 
       [root@myvm-centos ~]# docker ps
       CONTAINER ID   IMAGE     COMMAND                  CREATED          STATUS          PORTS     NAMES
+
       776e538d05bb   nginx     "/docker-entrypoint.…"   5 seconds ago    Up 3 seconds    80/tcp    infallible_yonath
+
       f06d0b453cfc   nginx     "/docker-entrypoint.…"   44 seconds ago   Up 42 seconds   80/tcp    keen_poincare
+
   
  13. ### Verification from Client:
-       root@myvm-2:~# docker  --tlscert="/root/.docker/client-cert.pem"           --tlskey="/root/.docker/client-key.pem"   --tlscacert="/root/.docker/ca.pem" ps
+       root@myvm-2:~# docker  --tlscert="/root/.docker/client-cert.pem"\
+                              --tlskey="/root/.docker/client-key.pem" \ 
+                              --tlscacert="/root/.docker/ca.pem" ps
       
       CONTAINER ID   IMAGE     COMMAND                  CREATED         STATUS         PORTS     NAMES
+
       776e538d05bb   nginx     "/docker-entrypoint.…"   3 minutes ago   Up 3 minutes   80/tcp    infallible_yonath
-       f06d0b453cfc   nginx     "/docker-entrypoint.…"   4 minutes ago   Up 4 minutes   80/tcp    keen_poincare
+
+      f06d0b453cfc   nginx     "/docker-entrypoint.…"   4 minutes ago   Up 4 minutes   80/tcp    keen_poincare
  
 
 
